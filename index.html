@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GM MART | Everyday Essentials</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <a class="brand" href="#">
+      <img src="logo.png" alt="GM MART logo">
+      <span>GM <b>MART</b></span>
+    </a>
+    <div class="header-search">
+      <input id="searchInput" type="search" placeholder="Search products...">
+      <button id="searchBtn">⌕</button>
+    </div>
+    <a class="header-contact" href="https://wa.me/923260668844" target="_blank">WhatsApp Us</a>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="side-brand">GM <b>MART</b></div>
+      <button id="closeMenu" class="close-btn" aria-label="Close menu">×</button>
+    </div>
+    <p class="side-label">MAIN MENU</p>
+    <a href="#home" class="side-link" data-close>⌂ <span>Home</span></a>
+    <a href="#products" class="side-link" data-close>▦ <span>All Products</span></a>
+    <a href="#categories" class="side-link" data-close>▤ <span>Categories</span></a>
+    <a href="#about" class="side-link" data-close>ⓘ <span>About Us</span></a>
+    <a href="#contact" class="side-link" data-close>✉ <span>Contact</span></a>
+    <p class="side-label">CONNECT WITH US</p>
+    <a href="https://www.instagram.com/gmmart.okara/" target="_blank" class="side-link">◎ <span>Instagram</span></a>
+    <a href="https://wa.me/923260668844" target="_blank" class="side-link">◉ <span>WhatsApp</span></a>
+    <div class="sidebar-bottom">
+      <span>GM MART</span>
+      <small>Everyday essentials, all in one place.</small>
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">WELCOME TO GM MART</span>
+        <h1>Everyday Essentials.<br><em>One Trusted Place.</em></h1>
+        <p>Discover quality everyday products, household essentials and much more at GM MART.</p>
+        <a href="#categories" class="primary-btn">Explore Categories <span>→</span></a>
+      </div>
+      <div class="hero-stamp"><span>GM</span><b>MART</b><small>OKARA</small></div>
+    </section>
+
+    <section class="section categories-section" id="categories">
+      <div class="section-heading">
+        <div><span class="eyebrow">BROWSE OUR STORE</span><h2>Shop by Category</h2></div>
+        <button class="text-btn" id="showAllBtn">View all products →</button>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="featured-strip">
+      <div><span class="eyebrow">THE GM MART COLLECTION</span><h2>Daily needs, made simple.</h2></div>
+      <p>Explore a wide selection of everyday essentials for your home and routine.</p>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-heading">
+        <div><span class="eyebrow">OUR STORE</span><h2 id="productHeading">Explore Products</h2></div>
+        <span class="product-count" id="productCount"></span>
+      </div>
+      <div class="filter-row">
+        <button class="filter-chip active" data-category="All">All</button>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="All">All Categories</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <div class="empty-state">Loading products...</div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-mark">GM<span>.</span></div>
+      <div>
+        <span class="eyebrow">A LITTLE ABOUT US</span>
+        <h2>Your neighbourhood<br>general store.</h2>
+        <p>GM MART is your everyday shopping destination in Okara. From snacks and beverages to household, personal care and stationery essentials, we bring a variety of everyday products together in one convenient place.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div>
+        <span class="eyebrow">GET IN TOUCH</span>
+        <h2>We're here to help.</h2>
+        <p>Have a question about a product? Contact us through WhatsApp or Instagram.</p>
+      </div>
+      <div class="contact-card">
+        <span class="contact-label">WHATSAPP</span>
+        <strong id="phoneNumber">03260668844</strong>
+        <button class="outline-btn" id="copyNumber">Copy Number</button>
+        <a href="https://wa.me/923260668844" target="_blank" class="primary-btn">Chat on WhatsApp →</a>
+        <span class="contact-label instagram-label">INSTAGRAM</span>
+        <a class="instagram-link" href="https://www.instagram.com/gmmart.okara/" target="_blank">@gmmart.okara ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#">GM <b>MART</b></a>
+    <p>Everyday essentials. One trusted place.</p>
+    <span>© <span id="year"></span> GM MART. All rights reserved.</span>
+  </footer>
+
+  <!-- Product details -->
+  <div class="modal" id="productModal">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box product-modal-box">
+      <button class="modal-close" data-close-modal>×</button>
+      <div id="productDetails"></div>
+    </div>
+  </div>
+
+  <!-- Admin login -->
+  <div class="modal" id="loginModal">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box admin-box">
+      <button class="modal-close" data-close-modal>×</button>
+      <span class="eyebrow">GM MART MANAGEMENT</span>
+      <h2>Admin Login</h2>
+      <form id="loginForm">
+        <label>Email</label>
+        <input id="adminEmail" type="email" required placeholder="Admin email">
+        <label>Password</label>
+        <input id="adminPassword" type="password" required placeholder="Password">
+        <button class="primary-btn full-btn" type="submit">Login to Dashboard</button>
+        <p id="loginMessage" class="form-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin dashboard -->
+  <div class="modal" id="adminModal">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box admin-dashboard">
+      <button class="modal-close" data-close-modal>×</button>
+      <div class="admin-top">
+        <div><span class="eyebrow">STORE MANAGEMENT</span><h2>Admin Dashboard</h2></div>
+        <button class="outline-btn" id="logoutBtn">Logout</button>
+      </div>
+      <div class="admin-stats">
+        <div><strong id="totalProducts">0</strong><span>Total Products</span></div>
+        <div><strong id="totalCategories">0</strong><span>Categories</span></div>
+      </div>
+      <h3 id="formTitle">Add New Product</h3>
+      <form id="productForm" class="admin-form">
+        <input type="hidden" id="editProductId">
+        <label>Product Name</label>
+        <input id="productName" required maxlength="90" placeholder="Enter product name">
+        <label>Category</label>
+        <select id="productCategory" required></select>
+        <label>Description</label>
+        <textarea id="productDescription" rows="3" maxlength="500" placeholder="Product details"></textarea>
+        <label>Product Image</label>
+        <input id="productImage" type="file" accept="image/png,image/jpeg,image/webp">
+        <label class="check-label"><input id="productFeatured" type="checkbox"> Show as featured product</label>
+        <button class="primary-btn full-btn" id="saveProductBtn" type="submit">Save Product</button>
+        <button class="outline-btn full-btn hidden" id="cancelEditBtn" type="button">Cancel Editing</button>
+        <p id="productMessage" class="form-message"></p>
+      </form>
+      <h3 class="manage-title">Manage Products</h3>
+      <div id="adminProductList" class="admin-product-list"></div>
+    </div>
+  </div>
+
+  <button class="admin-shortcut" id="adminShortcut" title="Admin login">⚙</button>
+
+  <!-- Firebase libraries -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
